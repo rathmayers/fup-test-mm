@@ -24,13 +24,13 @@ const firma = {
     {site.entwurf && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon-32x32.png" />
-    {!site.entwurf && <link rel="preload" href={site.ci === 'klassisch' ? '/fonts/kanit-latin-300-normal.woff2' : '/fonts/noto-serif-display-Regular.woff2'} as="font" type="font/woff2" crossorigin />}
+    {!site.entwurf && <link rel="preload" href={{ kupfer: '/fonts/noto-serif-display-Regular.woff2', klassisch: '/fonts/kanit-latin-300-normal.woff2', modern: '/fonts/kanit-latin-600-normal.woff2' }[site.ci]} as="font" type="font/woff2" crossorigin />}
     {site.entwurf && <script is:inline>
       /* Vor dem ersten Zeichnen, damit die Seite nicht umspringt. ?ci= hat Vorrang vor der letzten Wahl. */
       (() => {
         let ci = new URLSearchParams(location.search).get('ci');
         try { if (ci) localStorage.setItem('ci', ci); else ci = localStorage.getItem('ci'); } catch { /* ohne Merken weiter */ }
-        if (ci === 'kupfer' || ci === 'klassisch') document.documentElement.dataset.ci = ci;
+        if (['kupfer', 'klassisch', 'modern'].includes(ci)) document.documentElement.dataset.ci = ci;
       })();
     </script>}
     <meta property="og:title" content={titel} />

@@ -6,9 +6,9 @@ import branchen from '../data/branchen.json';
 <Seite titel="Branchen" beschreibung="Branchenerfahrung bei F&P: Konsumgüter, Lebensmittel, Papier, Private Equity, Healthcare, Automotive, Maschinenbau, Energie, Hospitality und Handel.">
   <Seitenkopf titel="Wir kennen Ihren Markt" text="Unsere Partner kommen aus der Linie. Sie haben die Branchen, in denen sie heute beraten, selbst geführt." />
   <section class="abschnitt" aria-label="Alle Branchen">
-    <ul class="wrap grid gap-px md:grid-cols-2">
+    <ul class="einlauf wrap grid gap-px md:grid-cols-2 modern:gap-5">
       {branchen.map((b) => (
-        <li class="flex flex-col border-t border-line py-8 md:pr-10">
+        <li class="flex flex-col border-t border-line py-8 md:pr-10 modern:rounded-3xl modern:border-0 modern:bg-tint modern:p-8 modern:transition-colors modern:hover:bg-line">
           <h2 class="text-h3">{b.titel}</h2>
           <p class="mt-3 mb-4 flex-1 text-muted">{b.text}</p>
           <p><a href={`/experten/?suche=${encodeURIComponent(b.suche)}`} class="inline-block py-2 font-medium text-accent underline underline-offset-4 hover:text-accent-dark">Experten ansehen<span class="sr-only"> für {b.titel}</span></a></p>

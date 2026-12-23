@@ -1,0 +1,27 @@
+---
+/**
+ * Nur Gestaltung „modern“: Der rechte Bogen des F&P-Logos schiebt sich in die Öffnung des linken
+ * und schließt die Lücke. Beide Pfade stammen unverändert aus dem Logo, nur der Abstand ändert sich.
+ */
+interface Props { class?: string; animiert?: 'laden' | 'scrollen' }
+const { class: klasse, animiert } = Astro.props;
+---
+<div aria-hidden="true" class:list={['relative hidden modern:block', klasse]}>
+  <svg viewBox="0 0 980 980" class:list={['logoring block w-full overflow-visible', animiert && `logoring-${animiert}`]} fill="currentColor">
+    <path transform="translate(52.859 71.964)" d="M625.628,851.7c65.552-35.953,119.693-91.6,160.909-165.388,7.92-14.209,10.846-20.678,12.682-26.018-42.461,54.115-94.651,94.984-155.248,121.593-59.16,25.967-128.229,39.136-205.307,39.136a463.809,463.809,0,0,1-282.8-96.9C80.508,659.06,29.075,575.563,6.946,482.543c-22.257-93.56-12.784-188.274,27.391-273.927l.141-.257c70.057-124.879,200.956-196.5,359.143-196.5,139.7,0,273.349,58.39,357.757,156.249a3.015,3.015,0,0,0,1.72-1.027c17.842-17.88,45.58-51.125,52.986-63.524.193-.321.321-.539-.667-1.707C712.282-8.616,576.993-71.96,434.209-71.96A509.341,509.341,0,0,0,299.524-53.592C184.3-21.991,90.725,58.759,13.428,193.251,9.4,199.49-.678,222.466-1.974,226.265l-.154.372C-48.594,328.45-63.535,435.474-45.321,536.119-26.747,638.728,25.648,729.669,106.192,799.1c.193.167.385.334.59.488,87.4,67.9,189.93,103.79,296.531,103.79l.026,4.069v-4.069c84.96,0,159.753-17.38,222.289-51.677" />
+    <g class="logoring-bogen"><path transform="translate(815 234.223)" class="fill-accent-light" d="M70.671,496.165C196.153,323.6,186.3,122.5,44.294-41.741c-.039-.064-.09-.116-.128-.18C35.078-29.74.267,17.136-5.971,26.7a35.217,35.217,0,0,0,2.734,3.825C50.532,99.208,84.007,180.342,93.6,265.174c9.678,85.64-5.994,167.134-45.31,235.664-10.936,19.048-12.348,21.8-19.151,34.926l-1.72,3.312c-.1.205-.193.4-.27.565a19.292,19.292,0,0,0,4.082-2.182c12.284-8.189,25.2-21.705,39.444-41.292" /></g>
+  </svg>
+  <img src="/skyline-weiss.svg" alt="" width="980" height="460" class="absolute top-[36%] left-[15%] w-[70%]" />
+</div>
+
+<style>
+  .logoring-laden .logoring-bogen { animation: schliessen 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+  @supports (animation-timeline: view()) {
+    .logoring-scrollen { view-timeline: --ring; }
+    .logoring-scrollen .logoring-bogen { animation: schliessen linear both; }
+    /* Eigene Regel mit anderem Selektor: Sonst fasst der CSS-Minifier beides zu einer Kurzform zusammen, die Chrome verwirft. */
+    .logoring-scrollen > .logoring-bogen { animation-timeline: --ring; animation-range: entry 60% cover 50%; }
+  }
+  @keyframes schliessen { from { transform: translateX(495px); } }
+  @media (prefers-reduced-motion: reduce) { .logoring-bogen { animation: none !important; } }
+</style>

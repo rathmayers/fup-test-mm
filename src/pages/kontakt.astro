@@ -39,7 +39,7 @@ const felder: { id: string; label: string; type: 'text' | 'email' | 'tel'; auto:
         <noscript>{!ziel && <p>Das Formular ist noch nicht angeschlossen. Bitte rufen Sie an oder schreiben Sie eine E-Mail.</p>}</noscript>
       </form>
     </section>
-    <section aria-labelledby="direkt" class="border-t-2 border-accent bg-white p-8">
+    <section aria-labelledby="direkt" class="border-t-2 border-accent bg-white p-8 modern:rounded-3xl modern:border-0 modern:bg-tint">
       <h2 id="direkt" class="text-h3">Direkt erreichen</h2>
       <dl class="mt-5 space-y-4">
         <div><dt class="font-medium">Telefon</dt><dd><a class="inline-block py-1.5 text-accent underline underline-offset-4" href={site.telefonLink}>{site.telefon}</a></dd></div>

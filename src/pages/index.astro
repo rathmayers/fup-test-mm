@@ -1,6 +1,7 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import Logobild from '../components/Logobild.astro';
+import Ring from '../components/Ring.astro';
 import { site } from '../data/site';
 import situationen from '../data/situationen.json';
 import mandate from '../data/mandate.json';
@@ -29,6 +30,15 @@ const auswahl: [string, string][] = [
   ['Operative Restrukturierung im Maschinenbau', 'EBITDA-Marge von −12 auf +7 Prozent verbessert.'],
   ['Erfolgreiche Reorganisation eines familiengeführten', 'Administrativer Aufwand um 30 Prozent reduziert.'],
 ];
+/* Nur „modern“: Größe und Farbe der sechs Karten. */
+const flaechen = [
+  'modern:bg-accent modern:text-white modern:nav:col-span-2 auf-karte',
+  'modern:bg-tint',
+  'modern:bg-tint',
+  'modern:bg-dark-deep modern:text-white modern:nav:col-span-2 auf-karte',
+  'modern:bg-accent-light modern:nav:col-span-2',
+  'modern:bg-tint',
+];
 const faelle = auswahl.map(([anfang, ergebnis]) => {
   const m = mandate.find((x) => x.titel.startsWith(anfang));
   if (!m) throw new Error(`Mandat nicht gefunden: ${anfang}`);
@@ -36,14 +46,15 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
 });
 ---
 <Seite titel="Interim Management und Beratung" beschreibung="Interim Manager und Expertenteams für Vakanz, Restrukturierung und Transformation. Profile in 48 Stunden, Start in 3 bis 10 Tagen.">
-  <section class="auf-dunkel relative overflow-hidden bg-dark pt-16 text-white nav:pt-24" aria-labelledby="start">
+  <section class="auf-dunkel relative overflow-clip bg-dark pt-16 text-white nav:pt-24" aria-labelledby="start">
     <img src="/skyline.svg" alt="" width="980" height="460" class="pointer-events-none absolute -right-10 bottom-24 hidden w-[min(61rem,70vw)] opacity-35 kupfer:nav:block" />
     <div class="wrap relative">
       <Logobild class="w-[27rem]" />
-      <p class="mb-5 font-medium text-accent-light">Interim Management, Beratung und Expertenteams</p>
+      <Ring animiert="laden" class="absolute! top-1/2 right-8 hidden! w-[29.5rem] -translate-y-1/2 modern:nav:block!" />
+      <p class="mb-5 font-medium text-accent-light modern:mb-7 modern:text-white">Interim Management, Beratung und Expertenteams</p>
       <h1 id="start">Wo ist Ihre <em class="text-accent-light">Lücke?</em></h1>
-      <p class="mt-6 max-w-2xl text-lead klassisch:nav:max-w-[37rem] text-soft">Wir besetzen Schlüsselpositionen auf Zeit und bringen Restrukturierung und Transformation in die Umsetzung. Profile in 48 Stunden, Start in 3 bis 10 Tagen.</p>
-      <form action="/experten/" method="get" data-reinhold-form class="auf-hell mt-10 max-w-3xl bg-white klassisch:nav:max-w-[37rem] p-4 text-ink sm:p-5">
+      <p class="mt-6 max-w-2xl text-lead klassisch:nav:max-w-[37rem] modern:nav:max-w-[37rem] text-soft">Wir besetzen Schlüsselpositionen auf Zeit und bringen Restrukturierung und Transformation in die Umsetzung. Profile in 48 Stunden, Start in 3 bis 10 Tagen.</p>
+      <form action="/experten/" method="get" data-reinhold-form class="auf-hell mt-10 max-w-3xl bg-white klassisch:nav:max-w-[37rem] modern:rounded-3xl modern:p-5 modern:nav:max-w-[37rem] p-4 text-ink sm:p-5">
         <label for="anliegen" class="mb-2 block font-medium">Beschreiben Sie Ihr Anliegen in einem Satz</label>
         <div class="flex flex-col gap-3 sm:flex-row">
           <input id="anliegen" name="suche" autocomplete="off" aria-describedby="anliegen-hilfe" class="feld flex-1" />
@@ -51,20 +62,21 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
         </div>
         <p id="anliegen-hilfe" class="mt-2 text-[0.9375rem] text-muted">Zum Beispiel: Wir brauchen ab März einen Interim CFO für die Sanierung.</p>
       </form>
-      <ul class="mt-5 flex max-w-3xl klassisch:nav:max-w-[37rem] flex-wrap gap-2.5" aria-label="Häufige Anliegen">
-        {beispiele.map((b) => <li><a href={`/experten/?suche=${encodeURIComponent(b)}`} data-reinhold={b} class="flex min-h-11 items-center border border-white/50 bg-dark px-4 text-[0.9375rem] no-underline hover:border-accent-light">{b}</a></li>)}
+      <ul class="mt-5 flex max-w-3xl klassisch:nav:max-w-[37rem] modern:nav:max-w-[37rem] flex-wrap gap-2.5" aria-label="Häufige Anliegen">
+        {beispiele.map((b) => <li><a href={`/experten/?suche=${encodeURIComponent(b)}`} data-reinhold={b} class="flex min-h-11 items-center border border-white/50 bg-dark px-4 modern:rounded-full modern:border-white/60 modern:hover:bg-dark-3 text-[0.9375rem] no-underline hover:border-accent-light">{b}</a></li>)}
       </ul>
     </div>
-    <img src="/ridge-light.svg" alt="" width="1600" height="220" class="mt-16 block h-auto w-full klassisch:hidden" />
-    <div class="h-16 kupfer:hidden nav:h-24"></div>
+    <img src="/ridge-light.svg" alt="" width="1600" height="220" class="mt-16 hidden h-auto w-full kupfer:block" />
+    <Ring animiert="scrollen" class="mt-12 mr-5 mb-14 ml-auto w-56 sm:mr-8 sm:w-72 nav:hidden!" />
+    <div class="h-16 kupfer:hidden modern:h-0 nav:h-24 modern:nav:h-28"></div>
   </section>
 
-  <section class="abschnitt pt-10 nav:pt-12 klassisch:pt-20 klassisch:nav:pt-28" aria-labelledby="wege">
+  <section class="abschnitt pt-10 nav:pt-12 klassisch:pt-20 klassisch:nav:pt-28 modern:pt-20 modern:nav:pt-28" aria-labelledby="wege">
     <div class="wrap">
       <h2 id="wege" class="mb-10">Womit können wir helfen?</h2>
-      <ul class="grid border-t border-line nav:grid-cols-3">
+      <ul class="einlauf grid border-t border-line nav:grid-cols-3 modern:gap-5 modern:border-0">
         {wege.map((w) => (
-          <li class="flex flex-col border-b border-line py-9 nav:border-r nav:border-b-0 nav:px-9 nav:first:pl-0 nav:last:border-r-0 nav:last:pr-0">
+          <li class="flex flex-col border-b border-line py-9 nav:border-r nav:border-b-0 nav:px-9 nav:first:pl-0 nav:last:border-r-0 nav:last:pr-0 modern:rounded-3xl modern:border-0! modern:bg-tint modern:px-8! modern:transition-colors modern:hover:bg-line">
             <h3 class="text-[1.625rem]">{w.titel}</h3>
             <p class="mt-3 mb-5 flex-1 text-muted">{w.text}</p>
             <p><a href={w.url} class="inline-block py-2 font-medium text-accent underline underline-offset-4 hover:text-accent-dark">{w.link}</a></p>
@@ -74,9 +86,9 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
     </div>
   </section>
 
-  <section class="auf-dunkel bg-dark py-14 text-white" aria-label="F&P in Zahlen">
+  <section class="auf-dunkel bg-dark py-14 text-white modern:bg-accent-light modern:py-16 modern:text-ink" aria-label="F&P in Zahlen">
     <ul class="wrap grid gap-8 sm:grid-cols-2 nav:grid-cols-4">
-      {zahlen.map(([wert, text]) => <li><strong class="block font-display text-[2.25rem] leading-tight font-normal">{wert}</strong><span class="text-soft">{text}</span></li>)}
+      {zahlen.map(([wert, text]) => <li><strong class="block font-display text-[2.25rem] leading-tight font-normal modern:text-[2.75rem] modern:leading-none modern:font-semibold">{wert}</strong><span class="text-soft modern:mt-3 modern:block modern:text-ink">{text}</span></li>)}
     </ul>
   </section>
 
@@ -84,25 +96,25 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
     <div class="wrap">
       <h2 id="situation" class="max-w-3xl">Wir beginnen bei Ihrem Anliegen, nicht bei unserem Organigramm.</h2>
       <p class="mt-5 mb-12 max-w-2xl text-lead text-muted">Sechs Situationen, in denen Unternehmen uns rufen.</p>
-      <ul class="grid gap-px border border-line bg-line md:grid-cols-2 nav:grid-cols-3">
-        {situationen.map((s) => (
-          <li class="flex flex-col bg-paper p-8">
-            <h3>{s.titel}</h3>
-            <p class="mt-3 mb-5 flex-1 text-muted">{s.text}</p>
-            <p><a href={`/leistungen/#${s.slug}`} class="inline-block py-2 font-medium text-accent underline underline-offset-4 hover:text-accent-dark">Leistungen<span class="sr-only"> zu {s.titel}</span></a></p>
+      <ul class="einlauf grid gap-px border border-line bg-line md:grid-cols-2 nav:grid-cols-3 modern:gap-5 modern:border-0 modern:bg-transparent">
+        {situationen.map((s, i) => (
+          <li class:list={['flex flex-col bg-paper p-8 modern:min-h-60 modern:rounded-3xl modern:p-9', flaechen[i]]}>
+            <h3 class="modern:text-[1.875rem]">{s.titel}</h3>
+            <p class="mt-3 mb-5 max-w-xl flex-1 text-muted modern:text-inherit">{s.text}</p>
+            <p><a href={`/leistungen/#${s.slug}`} class="inline-block py-2 font-medium text-accent underline underline-offset-4 hover:text-accent-dark modern:text-inherit!">Leistungen<span class="sr-only"> zu {s.titel}</span></a></p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="auf-dunkel abschnitt bg-dark text-white" aria-labelledby="ablauf">
+  <section class="auf-dunkel abschnitt bg-dark text-white modern:bg-dark-deep" aria-labelledby="ablauf">
     <div class="wrap">
       <h2 id="ablauf" class="mb-14 max-w-3xl">Vom ersten Satz bis zum ersten Arbeitstag</h2>
-      <ol class="grid gap-10 nav:grid-cols-3 nav:gap-14">
+      <ol class="einlauf grid gap-10 nav:grid-cols-3 nav:gap-14 modern:nav:gap-10">
         {schritte.map(([titel, text], i) => (
           <li>
-            <span aria-hidden="true" class="mb-6 grid size-14 place-items-center rounded-full border border-accent-light font-display text-2xl text-accent-light">{i + 1}</span>
+            <span aria-hidden="true" class="mb-6 grid size-14 place-items-center rounded-full border border-accent-light font-display text-2xl text-accent-light modern:mb-7 modern:size-24 modern:border-0 modern:bg-accent-light modern:text-5xl modern:font-semibold modern:text-ink">{i + 1}</span>
             <h3>{titel}</h3>
             <p class="mt-3 text-soft">{text}</p>
           </li>
@@ -114,24 +126,24 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
   <section class="abschnitt" aria-labelledby="mandate">
     <div class="wrap">
       <h2 id="mandate" class="mb-12">Ergebnisse aus Mandaten</h2>
-      <ul class="grid gap-6 nav:grid-cols-3">
+      <ul class="einlauf grid gap-6 nav:grid-cols-3">
         {faelle.map((f) => (
-          <li class="flex flex-col border-t-2 border-accent bg-white p-8">
+          <li class="flex flex-col border-t-2 border-accent bg-white p-8 modern:rounded-3xl modern:border-0 modern:bg-tint">
             <h3>{f.titel}</h3>
             <p class="mt-3 mb-6 flex-1 text-base text-muted">{f.ausgangslage}</p>
-            <p class="border-t border-line pt-5 font-medium"><span class="sr-only">Ergebnis: </span>{f.ergebnis}</p>
+            <p class="border-t border-line pt-5 font-medium modern:-order-1 modern:mb-6 modern:border-0 modern:pt-0 modern:font-display modern:text-[1.75rem] modern:leading-tight modern:font-semibold modern:text-accent"><span class="sr-only">Ergebnis: </span>{f.ergebnis}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="abschnitt bg-tint" aria-labelledby="orte">
+  <section class="abschnitt bg-tint modern:bg-paper" aria-labelledby="orte">
     <div class="wrap grid gap-8 nav:grid-cols-[1fr_1.2fr] nav:gap-20">
       <h2 id="orte">Zu Hause am Kaiserkai. Vor Ort, wo Sie uns brauchen.</h2>
       <div>
         <p class="text-lead">Unser Hauptsitz liegt in der HafenCity, unsere Partner arbeiten bundesweit und im deutschsprachigen Ausland.</p>
-        <ul class="mt-7 flex flex-wrap gap-x-8 gap-y-2 font-display text-[1.375rem]">{site.staedte.map((s) => <li>{s}</li>)}</ul>
+        <ul class="mt-7 flex flex-wrap gap-x-8 gap-y-2 font-display text-[1.375rem] modern:gap-x-6 modern:text-[1.875rem] modern:font-medium modern:text-accent">{site.staedte.map((s) => <li>{s}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -142,7 +154,7 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
       <p class="mx-auto mt-5 mb-9 max-w-xl text-lead text-soft">Schildern Sie uns Ihr Anliegen. Vorselektierte Profile erhalten Sie innerhalb von 48 Stunden.</p>
       <a href="/kontakt/" class="knopf">Experten anfragen</a>
     </div>
-    <img src="/ridge-dark.svg" alt="" width="1600" height="220" loading="lazy" class="mt-16 block h-auto w-full klassisch:hidden" />
+    <img src="/ridge-dark.svg" alt="" width="1600" height="220" loading="lazy" class="mt-16 hidden h-auto w-full kupfer:block" />
     <div class="h-24 kupfer:hidden"></div>
   </section>
 </Seite>

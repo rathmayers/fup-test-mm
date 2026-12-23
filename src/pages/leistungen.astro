@@ -13,9 +13,9 @@ import situationen from '../data/situationen.json';
           <p class="mt-5 mb-7 text-lead text-muted">{s.text}</p>
           <a href={`/experten/?suche=${encodeURIComponent(s.frage)}`} data-reinhold={s.frage} class="knopf-linie">Passende Experten<span class="sr-only"> zu {s.titel}</span></a>
         </div>
-        <ul class="border-t border-control/40">
+        <ul class="einlauf border-t border-control/40 modern:space-y-4 modern:border-0">
           {s.leistungen.map((l) => (
-            <li id={l.id ?? undefined} class="border-b border-control/40 py-5">
+            <li id={l.id ?? undefined} class:list={['border-b border-control/40 py-5 modern:rounded-2xl modern:border-0 modern:p-6', i % 2 ? 'modern:bg-white' : 'modern:bg-tint']}>
               <h3 class="text-xl">{l.titel}</h3>
               <p class="mt-1.5 text-base text-muted">{l.text}</p>
             </li>

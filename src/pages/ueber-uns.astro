@@ -21,7 +21,7 @@ const gremien = [
         <h2 class="mb-7">{g.titel}</h2>
         <ul class="grid gap-6 md:grid-cols-2 nav:grid-cols-3">
           {g.personen.map(([name, rolle, ort]) => (
-            <li class="border-t-2 border-accent bg-white p-7"><h3>{name}</h3><p class="mt-2 text-muted">{rolle}<br />{ort}</p></li>
+            <li class="border-t-2 border-accent bg-white p-7 modern:rounded-3xl modern:border-0 modern:bg-tint modern:p-8"><h3>{name}</h3><p class="mt-2 text-muted">{rolle}<br />{ort}</p></li>
           ))}
         </ul>
       </section>

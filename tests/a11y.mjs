@@ -30,7 +30,7 @@ const axeLauf = async (name) => {
 const bereit = () => seite.waitForSelector('html[data-reinhold-bereit]');
 
 const links = new Set();
-for (const ci of ['kupfer', 'klassisch']) for (const s of SEITEN) {
+for (const ci of ['kupfer', 'klassisch', 'modern']) for (const s of SEITEN) {
   await seite.setViewportSize({ width: 1280, height: 800 });
   await seite.goto(`${basis}${s}?ci=${ci}`);
   await axeLauf(`${ci} ${s} 1280 px`);
@@ -54,8 +54,8 @@ for (const l of links) {
 }
 pruefe(!tot.length, `${links.size} interne Links und Anker ${tot}`);
 
-// Bedienung in beiden Gestaltungen
-for (const ci of ['kupfer', 'klassisch']) {
+// Bedienung in allen Gestaltungen
+for (const ci of ['kupfer', 'klassisch', 'modern']) {
 await seite.goto(`${basis}/?ci=${ci}`);
 pruefe((await seite.getAttribute('[data-ci-wahl][aria-pressed=true]', 'data-ci-wahl')) === ci, `Umschalter zeigt ${ci}`);
 
@@ -103,6 +103,29 @@ pruefe((await seite.textContent('#meldung')).length > 20, 'Formular gibt Rückme
 
 }
 
+// Bewegung in „modern“: läuft im fertigen Build und entfällt bei „Bewegung reduzieren“
+await seite.setViewportSize({ width: 375, height: 740 });
+for (const [reducedMotion, erwartet] of [['no-preference', true], ['reduce', false]]) {
+  await seite.emulateMedia({ reducedMotion });
+  await seite.goto(`${basis}/?ci=modern`);
+  const namen = await seite.evaluate(() => ['.logoring-scrollen .logoring-bogen', '.einlauf > li'].map((s) => getComputedStyle(document.querySelector(s))).map((c) => c.animationName !== 'none' && c.animationTimeline !== 'auto'));
+  pruefe(namen.every((x) => x === erwartet), `Bewegung ${reducedMotion}: ${erwartet ? 'aktiv' : 'aus'}`);
+}
+// Der Bogen muss beim Scrollen wirklich ankommen: unten im Bild offen, in der Bildmitte geschlossen
+await seite.emulateMedia({ reducedMotion: 'no-preference' });
+await seite.goto(`${basis}/?ci=modern`);
+const versatz = async (anteil) => {
+  await seite.evaluate((a) => {
+    const r = document.querySelector('.logoring-scrollen').getBoundingClientRect();
+    window.scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight * a, behavior: 'instant' });
+  }, anteil);
+  await seite.waitForTimeout(200);
+  return seite.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('.logoring-scrollen .logoring-bogen')).transform).m41);
+};
+const [offen, zu] = [await versatz(0.95), await versatz(0.45)];
+pruefe(offen > 300 && Math.abs(zu) < 1, `Ring schließt sich beim Scrollen (${Math.round(offen)} → ${Math.round(zu)})`);
+await seite.emulateMedia({ reducedMotion: null });
+
 // Expertensuche
 await seite.goto(basis + '/experten/?suche=Automotive');
 await seite.waitForFunction(() => !document.querySelector('[role=status]').textContent.startsWith('56 '));
@@ -125,7 +148,7 @@ for (const f of ['Finance', 'IT']) {
 pruefe(!fremd.size, `keine Anfragen an fremde Server ${[...fremd]}`);
 if (process.env.BILDER) {
   await mkdir(process.env.BILDER, { recursive: true });
-  for (const ci of ['kupfer', 'klassisch']) {
+  for (const ci of ['kupfer', 'klassisch', 'modern']) {
     for (const [s, n] of [['/', 'start'], ['/leistungen/', 'leistungen'], ['/experten/', 'experten'], ['/kontakt/', 'kontakt']])
       for (const w of [1280, 375]) {
         await seite.setViewportSize({ width: w, height: 800 });

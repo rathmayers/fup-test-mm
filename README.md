@@ -40,28 +40,31 @@ npm run build && npm run test:a11y
 - Partnerbereich und Vermittler-Login sind nicht enthalten. Sie brauchen Anmeldung und Datenbank.
 - Abgeschnittene Texte: Vier Branchentexte wurden neu formuliert (Papier, Private Equity, Energie, Handel), weitere auf den letzten vollständigen Satz gekürzt. Drei Mandate mit klarem Ergebnis stehen auf der Startseite. **Bitte fachlich gegenlesen.**
 
-## Zwei Gestaltungen
+## Drei Gestaltungen
 
 | Name | Grundlage |
 | --- | --- |
 | `kupfer` | Entwurf fup2: Dunkelblau, Kupfer, Noto Serif Display |
 | `klassisch` | Bisheriges Erscheinungsbild von fup-ag.com: Schwarz, Weiß, Blau `#004F9F`, Kanit und Roboto, Logo-Bögen |
+| `modern` | Weiterentwicklung von `klassisch`: dieselben Schriften und dasselbe Blau, dazu Gelb als Signalfarbe, Farbflächen, runde Formen und Bewegung |
 
-Inhalt, Aufbau und Code sind identisch. Im Entwurf schaltet die Leiste ganz oben um; `?ci=klassisch` oder `?ci=kupfer` in der Adresse öffnet eine Fassung direkt.
+Bei `modern` schließt der rechte Bogen des Logos die Öffnung im „C“ (`Ring.astro`), passend zur Frage „Wo ist Ihre Lücke?“. Die Pfade stammen unverändert aus dem Logo, nur ihr Abstand ändert sich. **Diese Verwendung des Logos sollte F&P freigeben.** Alle Bewegungen entfallen, wenn im Betriebssystem „Bewegung reduzieren“ eingestellt ist.
 
-**Endgültig festlegen:** `ci` in `src/data/site.ts` auf den gewünschten Namen setzen. Mit `entwurf: false` verschwindet die Umschaltleiste. Die Werte beider Fassungen stehen in `src/styles/global.css`.
+Inhalt und Funktionen sind in allen drei Fassungen identisch. Im Entwurf schaltet die Leiste ganz oben um; `?ci=kupfer`, `?ci=klassisch` oder `?ci=modern` in der Adresse öffnet eine Fassung direkt.
+
+**Endgültig festlegen:** `ci` in `src/data/site.ts` auf den gewünschten Namen setzen. Mit `entwurf: false` verschwindet die Umschaltleiste. Die Werte aller Fassungen stehen in `src/styles/global.css`.
 
 ## Farben
 
 Die Farben heißen nach ihrer Rolle, nicht nach dem Farbton.
 
-| Verwendung | Rolle | Kontrast `kupfer` | Kontrast `klassisch` |
-| --- | --- | --- | --- |
-| Links auf hellem Grund | `accent` auf `paper` / `tint` | 5,1:1 / 4,6:1 | 8,0:1 / 7,2:1 |
-| Grauer Text auf hellem Grund | `muted` auf `paper` / `tint` | 6,2:1 / 5,6:1 | 7,5:1 / 6,7:1 |
-| Text auf dunklem Grund | `soft` auf `dark` | 9,9:1 | 13,1:1 |
-| Akzent auf dunklem Grund | `accent-light` auf `dark` | 7,9:1 | 21:1 |
-| Rahmen von Feldern | `control` auf Weiß | 4,1:1 | 4,5:1 |
+| Verwendung | Rolle | `kupfer` | `klassisch` | `modern` |
+| --- | --- | --- | --- | --- |
+| Links auf hellem Grund | `accent` auf `paper` / `tint` | 5,1:1 / 4,6:1 | 8,0:1 / 7,2:1 | 8,0:1 / 7,0:1 |
+| Grauer Text auf hellem Grund | `muted` auf `paper` / `tint` | 6,2:1 / 5,6:1 | 7,5:1 / 6,7:1 | 7,7:1 / 6,7:1 |
+| Text auf dunklem Grund | `soft` auf `dark` | 9,9:1 | 13,1:1 | 6,3:1 |
+| Akzent auf dunklem Grund | `accent-light` auf `dark` | 7,9:1 | 21:1 | 4,9:1 |
+| Rahmen von Feldern | `control` auf Weiß | 4,1:1 | 4,5:1 | 4,6:1 |
 
 `accent` nicht auf dunklem Grund verwenden, `accent-light` nicht auf hellem.
 

@@ -69,7 +69,7 @@ export default function Reinhold() {
       ref={dialog}
       aria-labelledby="reinhold-titel"
       onClick={(e) => { if (e.target === dialog.current) dialog.current?.close(); }}
-      className="auf-hell m-0 ml-auto h-dvh max-h-none w-full max-w-[28rem] border-0 border-t-4 border-accent bg-paper p-0 text-ink backdrop:bg-dark/70 sm:mt-auto sm:mr-6 sm:mb-6 sm:h-[min(43rem,calc(100dvh-3rem))]"
+      className="auf-hell m-0 ml-auto h-dvh max-h-none w-full max-w-[28rem] border-0 border-t-4 border-accent bg-paper p-0 text-ink backdrop:bg-dark/70 modern:overflow-hidden modern:border-t-0 modern:sm:rounded-3xl sm:mt-auto sm:mr-6 sm:mb-6 sm:h-[min(43rem,calc(100dvh-3rem))]"
     >
       <div className="flex h-full flex-col">
         <div className="auf-dunkel flex items-center gap-3 bg-dark px-5 py-4 text-white">
@@ -84,21 +84,21 @@ export default function Reinhold() {
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-5" tabIndex={0} role="region" aria-label="Verlauf">
-          <p className="border border-line bg-white p-4 text-base">
+          <p className="border border-line bg-white p-4 text-base modern:rounded-2xl">
             Beschreiben Sie Ihr Anliegen in einem Satz. Ich zeige Ihnen, wer bei F&amp;P dazu Erfahrung hat.
           </p>
           {verlauf.length === 0 && (
             <ul className="mt-4 flex flex-wrap gap-2">
               {BEISPIELE.map((b) => (
-                <li key={b}><button type="button" onClick={() => void fragen(b)} className="min-h-11 border border-accent bg-white px-3 py-2 text-left text-sm font-normal text-accent hover:bg-accent hover:text-white">{b}</button></li>
+                <li key={b}><button type="button" onClick={() => void fragen(b)} className="min-h-11 border border-accent bg-white px-3 py-2 text-left text-sm font-normal text-accent hover:bg-accent hover:text-white modern:rounded-full modern:px-4">{b}</button></li>
               ))}
             </ul>
           )}
           <ol aria-live="polite" className="mt-4 space-y-4">
             {verlauf.map((e, i) => (
               <li key={i} ref={i === verlauf.length - 1 ? ende : undefined} className="space-y-3">
-                <p className="ml-auto w-fit max-w-[88%] bg-dark px-4 py-3 text-base text-white"><span className="sr-only">Ihre Frage: </span>{e.frage}</p>
-                <div className="border border-line bg-white p-4 text-base">
+                <p className="ml-auto w-fit max-w-[88%] bg-dark px-4 py-3 text-base text-white modern:rounded-2xl"><span className="sr-only">Ihre Frage: </span>{e.frage}</p>
+                <div className="border border-line bg-white p-4 text-base modern:rounded-2xl">
                   {e.anzahl === 0 ? (
                     <p>Dazu finde ich keinen eindeutigen Treffer. Schreiben Sie uns, wir melden uns persönlich.</p>
                   ) : (

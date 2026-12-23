@@ -11,8 +11,8 @@ export const site = {
   gruendung: '2009',
   /** Solange true: noindex auf allen Seiten und Hinweis „Entwurf“. */
   entwurf: true,
-  /** Gestaltung: 'kupfer' (Entwurf fup2) oder 'klassisch' (nah an fup-ag.com). */
-  ci: 'kupfer' as 'kupfer' | 'klassisch',
+  /** Gestaltung: 'kupfer' (Entwurf fup2), 'klassisch' (nah an fup-ag.com) oder 'modern' (Weiterentwicklung von klassisch). */
+  ci: 'kupfer' as 'kupfer' | 'klassisch' | 'modern',
   staedte: ['Hamburg', 'Berlin', 'Düsseldorf', 'Köln', 'Leipzig', 'Frankfurt a. Main', 'Karlsruhe / Ettlingen', 'Stuttgart', 'Freiburg', 'Nürnberg', 'München'],
   social: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/company/fischer-&-partner-executive-solutions' },

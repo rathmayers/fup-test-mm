@@ -1,5 +1,6 @@
 ---
 import Logobild from './Logobild.astro';
+import Ring from './Ring.astro';
 interface Props { titel: string; text?: string }
 const { titel, text } = Astro.props;
 ---
@@ -7,7 +8,8 @@ const { titel, text } = Astro.props;
   <img src="/skyline.svg" alt="" width="760" height="360" class="pointer-events-none absolute -right-16 -bottom-2 hidden w-[42rem] opacity-25 kupfer:nav:block" />
   <div class="wrap relative">
     <Logobild class="w-[21rem]" />
-    <h1 class="max-w-3xl klassisch:nav:max-w-2xl">{titel}</h1>
+    <Ring class="absolute! top-1/2 right-8 hidden! w-[20rem] -translate-y-1/2 modern:nav:block!" />
+    <h1 class="max-w-3xl klassisch:nav:max-w-2xl modern:nav:max-w-[45rem]">{titel}</h1>
     {text && <p class="mt-6 max-w-2xl text-lead text-soft">{text}</p>}
     <slot />
   </div>

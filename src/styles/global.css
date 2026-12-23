@@ -3,6 +3,7 @@
 /* Gestaltungsvariante: Attribut data-ci am <html>. In Klassen als klassisch:… und kupfer:… nutzbar. */
 @custom-variant klassisch (&:where([data-ci='klassisch'] *));
 @custom-variant kupfer (&:where([data-ci='kupfer'] *));
+@custom-variant modern (&:where([data-ci='modern'] *));
 
 @font-face { font-family: 'FP Serif'; src: url('/fonts/noto-serif-display-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'FP Serif'; src: url('/fonts/noto-serif-display-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
@@ -13,6 +14,7 @@
 @font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-300-normal.woff2') format('woff2'); font-weight: 300; font-display: swap; }
 @font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 
 /* Design-Tokens nach Rolle. Hier stehen die Werte der Variante „kupfer“,
    die Variante „klassisch“ überschreibt sie weiter unten. Kontrastwerte: siehe README, Abschnitt „Farben“. */
@@ -74,6 +76,31 @@
   --text-h3: 1.375rem;
 }
 
+/* Variante „modern“: baut auf „klassisch“ auf (Kanit, Roboto, Blau #004F9F, Logo-Bögen).
+   Das Blau wird zur Fläche, das bisherige Fokus-Orange zur Signalfarbe, Ecken werden rund. */
+[data-ci='modern'] {
+  --color-paper: #ffffff;
+  --color-tint: #e8f0fa;
+  --color-line: #cddaea;
+  --color-ink: #0b1220;
+  --color-muted: #4a5464;
+  --color-control: #6b7686;
+  --color-dark: #004f9f;
+  --color-dark-2: #003f80;
+  --color-dark-3: #003468;
+  --color-dark-deep: #0b1220;
+  --color-soft: #d9e6f5;
+  --color-accent: #004f9f;
+  --color-accent-dark: #00376f;
+  --color-accent-light: #ffc02e;
+  --font-display: 'FP Kanit', 'Arial Narrow', Arial, sans-serif;
+  --text-h1: clamp(2.375rem, 1.1rem + 5vw, 5.125rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(2rem, 1.45rem + 2.2vw, 3.5rem);
+  --text-h2--line-height: 1.08;
+  --text-h3: 1.5rem;
+}
+
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
   body { @apply bg-paper font-sans text-[1.0625rem] leading-[1.65] font-light text-ink antialiased; overflow-wrap: break-word; }
@@ -83,8 +110,11 @@
   h3 { @apply text-h3; }
   button { cursor: pointer; }
 
-  [data-ci='klassisch'] body { font-weight: 400; }
+  :is([data-ci='klassisch'], [data-ci='modern']) body { font-weight: 400; }
   [data-ci='klassisch'] :is(h1, h2, h3) { letter-spacing: 0; }
+  [data-ci='modern'] :is(h1, h2) { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  [data-ci='modern'] h3 { font-weight: 500; letter-spacing: 0; }
+  [data-ci='modern'] h1 em { font-style: normal; }
   /* Dünn und kräftig in einer Überschrift, wie bisher auf fup-ag.com. */
   [data-ci='klassisch'] h1 { font-weight: 300; }
   [data-ci='klassisch'] h1 em { font-style: normal; font-weight: 500; }
@@ -95,6 +125,8 @@
   .auf-hell { --fokus: var(--color-dark-3); }
   [data-ci='klassisch'], [data-ci='klassisch'] .auf-hell { --fokus: var(--color-accent); }
   [data-ci='klassisch'] .auf-dunkel { --fokus: #e59700; }
+  [data-ci='modern'], [data-ci='modern'] .auf-hell { --fokus: var(--color-accent); }
+  [data-ci='modern'] :is(.auf-dunkel, .auf-karte) { --fokus: #ffffff; }
   :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -112,14 +144,31 @@
   [data-ci='klassisch'] &:hover { @apply border-accent bg-accent; }
   [data-ci='klassisch'] .auf-dunkel &:not(.auf-hell *) { @apply border-white bg-white text-dark; }
   [data-ci='klassisch'] .auf-dunkel &:not(.auf-hell *):hover { @apply bg-dark text-white; }
+  [data-ci='modern'] & { @apply rounded-full border-accent-light bg-accent-light px-7 text-base text-ink; }
+  [data-ci='modern'] &:hover { @apply border-ink bg-ink text-white; }
 }
 @utility knopf-linie {
   @apply inline-flex min-h-12 items-center justify-center gap-2.5 border border-current px-6 py-3 text-[0.9375rem] leading-tight font-medium no-underline transition-colors;
   &:hover { @apply text-accent; }
   [data-ci='klassisch'] & { @apply tracking-wide uppercase; }
+  [data-ci='modern'] & { @apply rounded-full border-2 px-7 text-base; }
 }
-@utility feld { @apply min-h-12 w-full border border-control bg-white px-4 py-3 text-base text-ink; }
+@utility feld {
+  @apply min-h-12 w-full border border-control bg-white px-4 py-3 text-base text-ink;
+  [data-ci='modern'] & { @apply rounded-xl; }
+}
 @utility menuepunkt {
   [data-ci='klassisch'] & { @apply text-[0.9375rem] font-medium tracking-wide uppercase; }
   [data-ci='klassisch'] &::before { content: '›' / ''; @apply mr-2; }
+}
+
+/* Bewegung beim Scrollen, nur „modern“: Karten gleiten ein kurzes Stück ein. Der Inhalt ist immer sichtbar,
+   ohne Unterstützung im Browser oder bei reduzierter Bewegung steht alles still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ci='modern'] .einlauf > * { animation: einlauf linear both; }
+    /* Eigene Regel mit anderem Selektor: Sonst fasst der CSS-Minifier beides zu einer Kurzform zusammen, die Chrome verwirft. */
+    [data-ci='modern'] ul.einlauf > li, [data-ci='modern'] ol.einlauf > li { animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes einlauf { from { transform: translateY(3.5rem); } }
+  }
 }
