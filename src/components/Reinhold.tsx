@@ -106,7 +106,7 @@ export default function Reinhold() {
                       <p>{e.anzahl === 1 ? 'Ein Profil passt dazu:' : `${e.anzahl} Profile passen dazu. Am nächsten dran:`}</p>
                       <ul className="mt-3">
                         {e.treffer.map((p) => (
-                          <li key={p.name} className="border-t border-line py-3">
+                          <li key={`${p.name}|${p.rolle}`} className="border-t border-line py-3">
                             <span className="block font-medium">{p.name}</span>
                             <span className="block text-sm text-muted">{p.rolle}{p.ort && `, ${p.ort}`}</span>
                             <span className="block text-sm text-muted">{p.schwerpunkt}</span>

@@ -1,11 +1,12 @@
 ---
+import Logobild from './Logobild.astro';
 interface Props { titel: string; text?: string }
 const { titel, text } = Astro.props;
 ---
 <div class="auf-dunkel relative overflow-hidden bg-dark py-16 text-white nav:py-24">
   <img src="/skyline.svg" alt="" width="760" height="360" class="pointer-events-none absolute -right-16 -bottom-2 hidden w-[42rem] opacity-25 kupfer:nav:block" />
   <div class="wrap relative">
-    <img src="/logo-boegen.svg" alt="" width="1500" height="980" class="absolute top-1/2 right-8 hidden w-[20rem] -translate-y-1/2 opacity-30 klassisch:nav:block" />
+    <Logobild class="w-[21rem]" />
     <h1 class="max-w-3xl klassisch:nav:max-w-2xl">{titel}</h1>
     {text && <p class="mt-6 max-w-2xl text-lead text-soft">{text}</p>}
     <slot />

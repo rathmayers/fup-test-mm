@@ -1,0 +1,9 @@
+---
+/** Logo-Bögen mit Hamburg-Silhouette, nur in der Gestaltung „klassisch“ und ab voller Menübreite. */
+interface Props { class?: string }
+const { class: breite } = Astro.props;
+---
+<div class:list={['absolute top-1/2 right-8 hidden -translate-y-1/2 klassisch:nav:block', breite]}>
+  <img src="/logo-boegen.svg" alt="" width="1500" height="980" class="w-full" />
+  <img src="/skyline-weiss.svg" alt="" width="980" height="460" class="absolute top-[37%] left-[27%] w-[60%]" />
+</div>

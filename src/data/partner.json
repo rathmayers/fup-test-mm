@@ -28,20 +28,6 @@
     "profil": "Diplom Informatiker Wolfgang Schenk ist Experte für alle Bereiche des IT-Service Managements sowie für die digitale Transformation. Dazu kommen die Reorganisation und Optimierung von Strukturen und Prozessen, wobei sein Ansatz von strategischer Ausrichtung über konkrete Turnaround-Initiativen bis hin zur kontinuierlichen Verbesserung reicht."
   },
   {
-    "name": "Dipl.-Ing. Götz Stapelfeldt",
-    "rolle": "Board of directors",
-    "ort": "",
-    "schwerpunkt": "Your F&P expert for operational excellence in production, logistics and SCM",
-    "themen": [
-      "Unterstützung beim Einsatz von Künstlicher Intelligenz (KI)",
-      "Entwicklung KI-gestützter Prozesse",
-      "Prozessoptimierung und Effizienzsteigerung"
-    ],
-    "kompetenzen": "Restructuring Process optimization Efficiency increase Cost reduction Lean Management CRO COO Plant Management Production Management Change Management Beratung Effizienzsteigerung Führung und Coaching Organisations- und Produktentwicklung Produktion Restrukturierung Supply Chain Investitionsgüterindustrie Turnaround Workforce Transformation",
-    "branchen": "Metal industry Mechanical engineering Automotive supply industry Rail vehicle construction Electrical industry Automotive, Aerospace & Rail Elektroindustrie, Energiewirtschaft, Solarindustrie Maschinen- und Anlagenbau, Metallverarbeitung",
-    "profil": "Nach seinem Abitur absolvierte Götz Stapelfeldt ein sechsmonatiges Industriepraktikum bei Blohm + Voss und Airbus Commercial Aircraft in Hamburg. Anschließend studierte er Maschinenbau und Luft- und Raumfahrttechnik an der TUM in München."
-  },
-  {
     "name": "Dr. Marek Jenöffy",
     "rolle": "Vorstand",
     "ort": "Düsseldorf",
@@ -344,7 +330,7 @@
       "Entwicklung KI-gestützter Prozesse",
       "Prozessoptimierung und Effizienzsteigerung"
     ],
-    "kompetenzen": "Unterstützung beim Einsatz von Künstlicher Intelligenz (KI) Entwicklung KI-gestützter Prozesse Prozessoptimierung und Effizienzsteigerung Optimierung von Steuerungsmechanismen Vermittlung von Know-how und KI-Tools Change Management Beratung Effizienzsteigerung Führung und Coaching Organisations- und Produktentwicklung Produktion Restrukturierung Supply Chain Investitionsgüterindustrie Turnaround Workforce Transformation",
+    "kompetenzen": "Unterstützung beim Einsatz von Künstlicher Intelligenz (KI) Entwicklung KI-gestützter Prozesse Prozessoptimierung und Effizienzsteigerung Optimierung von Steuerungsmechanismen Vermittlung von Know-how und KI-Tools Change Management Beratung Effizienzsteigerung Führung und Coaching Organisations- und Produktentwicklung Produktion Restrukturierung Supply Chain Investitionsgüterindustrie Turnaround Workforce Transformation Lean Management Kostensenkung CRO COO Werksleitung Produktionsleitung",
     "branchen": "Automotive Tier I & Tier II Metallindustrie, Aluminiumindustrie Maschinenbau, Textilmaschinenbau Anlagen- und Apparatebau Schienenfahrzeugbau Elektroindustrie, Elektronikindustrie Automotive, Aerospace & Rail Elektroindustrie, Energiewirtschaft, Solarindustrie Maschinen- und Anlagenbau, Metallverarbeitung",
     "profil": "Götz Stapelfeldt hat nach seinem Abitur ein Industrie-Praktikum bei Blohm + Voss und Airbus Commercial Aircraft in Hamburg absolviert. Danach hat er Maschinenbau und Luft- und Raumfahrttechnik an der TUM in München studiert."
   },

@@ -43,7 +43,7 @@ export default function Expertensuche({ partner }: { partner: Partner[] }) {
       )}
       <ul className="grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-2 nav:grid-cols-3">
         {liste.map((p) => (
-          <li key={p.name} className="flex min-w-0 gap-4 bg-white p-6">
+          <li key={`${p.name}|${p.rolle}`} className="flex min-w-0 gap-4 bg-white p-6">
             <span aria-hidden="true" className="grid size-14 flex-none place-items-center rounded-full border border-line bg-paper font-display text-xl text-dark">{kuerzel(p.name)}</span>
             <div className="min-w-0">
               <h3 className="text-xl">{p.name}</h3>

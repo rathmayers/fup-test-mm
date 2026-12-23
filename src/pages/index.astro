@@ -1,5 +1,6 @@
 ---
 import Seite from '../layouts/Seite.astro';
+import Logobild from '../components/Logobild.astro';
 import { site } from '../data/site';
 import situationen from '../data/situationen.json';
 import mandate from '../data/mandate.json';
@@ -38,10 +39,7 @@ const faelle = auswahl.map(([anfang, ergebnis]) => {
   <section class="auf-dunkel relative overflow-hidden bg-dark pt-16 text-white nav:pt-24" aria-labelledby="start">
     <img src="/skyline.svg" alt="" width="980" height="460" class="pointer-events-none absolute -right-10 bottom-24 hidden w-[min(61rem,70vw)] opacity-35 kupfer:nav:block" />
     <div class="wrap relative">
-      <div class="absolute top-1/2 right-8 hidden w-[27rem] -translate-y-1/2 klassisch:nav:block">
-        <img src="/logo-boegen.svg" alt="" width="1500" height="980" class="w-full" />
-        <img src="/skyline-weiss.svg" alt="" width="980" height="460" class="absolute top-[37%] left-[27%] w-[60%]" />
-      </div>
+      <Logobild class="w-[27rem]" />
       <p class="mb-5 font-medium text-accent-light">Interim Management, Beratung und Expertenteams</p>
       <h1 id="start">Wo ist Ihre <em class="text-accent-light">Lücke?</em></h1>
       <p class="mt-6 max-w-2xl text-lead klassisch:nav:max-w-[37rem] text-soft">Wir besetzen Schlüsselpositionen auf Zeit und bringen Restrukturierung und Transformation in die Umsetzung. Profile in 48 Stunden, Start in 3 bis 10 Tagen.</p>

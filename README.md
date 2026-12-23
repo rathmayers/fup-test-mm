@@ -69,7 +69,7 @@ Die Farben heißen nach ihrer Rolle, nicht nach dem Farbton.
 
 - [ ] Impressum und Datenschutz: geprüfte Texte einsetzen (derzeit Platzhalter)
 - [ ] Formular anschließen: `.env.example` nach `.env` kopieren und `PUBLIC_FORM_ENDPOINT` setzen. Bis dahin sendet das Formular nichts und sagt das auch. Der Empfänger muss Eingaben prüfen und Spam abwehren; das versteckte Feld `website` muss leer sein.
-- [ ] Angaben klären: Rolle von Dr. Marek Jenöffy(-Lochau), 41 fehlende Orte, teils englische Profile
+- [ ] Angaben klären: Rolle von Dr. Marek Jenöffy(-Lochau), Rolle von Götz Stapelfeldt (auf fup-ag.com zweimal geführt: „Board of directors“ und „Senior Partner“), 40 fehlende Orte, teils englische Profile
 - [ ] Porträts, Kundenstimmen und Logos ergänzen
 - [ ] Englische Fassung
 - [ ] Inhaltspflege: Redaktionssystem auswählen

@@ -105,8 +105,17 @@ pruefe((await seite.textContent('#meldung')).length > 20, 'Formular gibt Rückme
 
 // Expertensuche
 await seite.goto(basis + '/experten/?suche=Automotive');
-await seite.waitForFunction(() => !document.querySelector('[role=status]').textContent.startsWith('57 '));
+await seite.waitForFunction(() => !document.querySelector('[role=status]').textContent.startsWith('56 '));
 console.log('       Suche Automotive:', await seite.textContent('[role=status]'));
+// Filter und Suche mehrfach wechseln: keine Person darf doppelt erscheinen, Zahl und Karten müssen passen.
+await seite.goto(basis + '/experten/'); await bereit();
+const doppelt = [];
+for (const f of ['Finance', 'IT', 'Alle', 'Vertrieb', 'Alle']) {
+  await seite.getByRole('button', { name: f, exact: true }).click();
+  const namen = await seite.$$eval('main li h3', (h) => h.map((x) => x.textContent));
+  if (new Set(namen).size !== namen.length || !(await seite.textContent('[role=status]')).startsWith(`${namen.length} `)) doppelt.push(f);
+}
+pruefe(!doppelt.length, `keine doppelten Profile ${doppelt}`);
 for (const f of ['Finance', 'IT']) {
   await seite.goto(basis + '/experten/'); await bereit();
   await seite.getByRole('button', { name: f, exact: true }).click();
