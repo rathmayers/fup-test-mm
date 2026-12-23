@@ -1,0 +1,55 @@
+---
+import { hauptmenue, nebenmenue } from '../data/site';
+const pfad = Astro.url.pathname;
+---
+<header class="auf-dunkel sticky top-0 z-40 border-b border-white/10 bg-dark text-white">
+  <div class="wrap flex h-20 items-center gap-8">
+    <a href="/" class="flex-none py-2"><img src="/logo-white.svg" alt="F&P Executive Solutions AG, Startseite" width="111" height="40" /></a>
+
+    <nav aria-label="Hauptmenü" class="hidden flex-1 items-center gap-7 whitespace-nowrap nav:flex">
+      {hauptmenue.map((m) => (
+        <a href={m.url} aria-current={pfad === m.url ? 'page' : undefined}
+          class="menuepunkt border-b-2 border-transparent py-3 text-base font-normal text-white/85 no-underline hover:border-accent-light hover:text-white aria-[current=page]:border-accent-light aria-[current=page]:text-white">{m.titel}</a>
+      ))}
+      <span class="ml-auto flex items-center gap-6">
+        {nebenmenue.map((m) => <a href={m.url} aria-current={pfad === m.url ? 'page' : undefined} class="py-3 text-[0.9375rem] text-soft no-underline hover:text-white aria-[current=page]:text-white">{m.titel}</a>)}
+        <a href="/kontakt/" class="knopf">Experten anfragen</a>
+      </span>
+    </nav>
+
+    <button type="button" id="menue-knopf" aria-expanded="false" aria-controls="menue-mobil"
+      class="ml-auto inline-flex min-h-12 items-center gap-3 px-2 text-base font-medium nav:hidden">
+      <span aria-hidden="true" class="grid w-6 gap-1.5"><i class="h-0.5 bg-current"></i><i class="h-0.5 bg-current"></i><i class="h-0.5 bg-current"></i></span>
+      Menü
+    </button>
+  </div>
+
+  <nav id="menue-mobil" aria-label="Hauptmenü" hidden class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/10 bg-dark nav:hidden">
+    <ul class="wrap py-4">
+      {[...hauptmenue, ...nebenmenue].map((m) => (
+        <li><a href={m.url} aria-current={pfad === m.url ? 'page' : undefined} class="menuepunkt block border-b border-white/10 py-3.5 text-lg no-underline aria-[current=page]:text-accent-light">{m.titel}</a></li>
+      ))}
+      <li class="pt-5 pb-2"><a href="/kontakt/" class="knopf w-full">Experten anfragen</a></li>
+    </ul>
+  </nav>
+</header>
+
+<noscript><style>#menue-mobil[hidden] { display: block; } #menue-knopf { display: none; } @media (min-width: 77.5rem) { #menue-mobil[hidden] { display: none; } }</style></noscript>
+
+<script>
+  const knopf = document.querySelector<HTMLButtonElement>('#menue-knopf')!;
+  const menue = document.querySelector<HTMLElement>('#menue-mobil')!;
+  const setzen = (offen: boolean) => {
+    menue.hidden = !offen;
+    knopf.setAttribute('aria-expanded', String(offen));
+  };
+  knopf.addEventListener('click', () => setzen(menue.hidden !== false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menue.hidden) { setzen(false); knopf.focus(); }
+  });
+  // Verlässt der Fokus das offene Menü, schließt es sich, damit es nichts verdeckt.
+  menue.addEventListener('focusout', (e) => {
+    const ziel = e.relatedTarget as Node | null;
+    if (ziel && !menue.contains(ziel) && ziel !== knopf) setzen(false);
+  });
+</script>

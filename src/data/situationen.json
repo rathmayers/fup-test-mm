@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "vakanz-ueberbruecken",
+    "titel": "Vakanz überbrücken",
+    "text": "Eine Schlüsselposition ist frei, die Nachfolge dauert. Wir besetzen Geschäftsführung und Bereichsleitung auf Zeit, innerhalb von Tagen.",
+    "frage": "Unser CFO fällt kurzfristig aus",
+    "leistungen": [
+      {
+        "titel": "Interim General Management",
+        "text": "Erfahrene Manager auf C-Level führen Ihr Unternehmen sicher durch Veränderung, Krise und Wachstum.",
+        "id": "interim-general-management"
+      },
+      {
+        "titel": "Interim Management",
+        "text": "Unsere Industrieexperten mit mehrjähriger Erfahrung bieten maßgeschneiderte Lösungen.",
+        "id": "interim-management"
+      }
+    ]
+  },
+  {
+    "slug": "restrukturierung-und-sanierung",
+    "titel": "Restrukturierung und Sanierung",
+    "text": "Liquidität sichern, Kosten senken, Banken und Gesellschafter überzeugen. Mit Erfahrung aus Krisenmandaten.",
+    "frage": "Restrukturierung eines Zulieferers",
+    "leistungen": [
+      {
+        "titel": "Restrukturierung & Sanierung",
+        "text": "F&P bietet innovative & durchsetzungsfähige Lösungen durch Restrukturierungsberatung zur Optimierung von Organisationsstrukturen & Prozessen.",
+        "id": null
+      },
+      {
+        "titel": "Quick Scan",
+        "text": "Das F&P Quick Scan Analyse Tool ermöglicht es, Ihr Unternehmen blitzschnell zu analysieren und Quick Wins herauszuarbeiten.",
+        "id": "quick-scan"
+      }
+    ]
+  },
+  {
+    "slug": "transformation-und-digitalisierung",
+    "titel": "Transformation und Digitalisierung",
+    "text": "Organisation, Prozesse und IT neu aufstellen, KI einführen, Projekte zum Abschluss bringen.",
+    "frage": "Wir wollen KI im Vertrieb einführen",
+    "leistungen": [
+      {
+        "titel": "Business Transformation",
+        "text": "Wir sind Profis im Bereich Business Transformation, der Ausrichtung von produzierenden Unternehmen zu agilen Prozessorganisationen.",
+        "id": "business-transformation"
+      },
+      {
+        "titel": "Digitale Transformation",
+        "text": "Um die digitale Transformation in Ihrem Unternehmen zu bewältigen, steht Ihnen F&P mit Consulting und Interim Management zur Seite.",
+        "id": "digitale-transformation"
+      },
+      {
+        "titel": "IT",
+        "text": "Umfassende Expertise in moderner Informationstechnologie (IT) durch IT Projektmanagement Beratung und Interim Manager von F&P.",
+        "id": "it"
+      }
+    ]
+  },
+  {
+    "slug": "private-equity-und-ma",
+    "titel": "Private Equity und M&A",
+    "text": "Due Diligence, 100-Tage-Programme, Carve-outs und Post-Merger-Integration für Investoren und ihre Beteiligungen.",
+    "frage": "Carve-out für eine PE-Beteiligung",
+    "leistungen": [
+      {
+        "titel": "Interim General Management",
+        "text": "Erfahrene Manager auf C-Level führen Ihr Unternehmen sicher durch Veränderung, Krise und Wachstum.",
+        "id": null
+      },
+      {
+        "titel": "Finance",
+        "text": "Die FInance Experten der F&P Executive Solutions AG unterstützen Sie in den Bereichen Controlling, Risikomanagement, Accounting und Treasury.",
+        "id": "finance"
+      }
+    ]
+  },
+  {
+    "slug": "regulierung-und-sicherheit",
+    "titel": "Regulierung und Sicherheit",
+    "text": "NIS2, ESG und CSRD: Pflichten erkennen, Lücken schließen, Prüfungen bestehen.",
+    "frage": "NIS2 bis zum Sommer umsetzen",
+    "leistungen": [
+      {
+        "titel": "NIS2 Advisory & Readiness",
+        "text": "Quick Check, GAP-Assessment, Governance, Meldefähigkeit und Audit-Readiness mit klaren Prioritäten durch F&P.",
+        "id": "nis2-advisory-und-readiness"
+      },
+      {
+        "titel": "ESG",
+        "text": "F&P unterstützt Unternehmen bei Strategie, Reporting & Governance für zukunftssichere Geschäftsmodelle.",
+        "id": "esg"
+      }
+    ]
+  },
+  {
+    "slug": "wachstum-und-markt",
+    "titel": "Wachstum und Markt",
+    "text": "Vertrieb, Marketing, Produkt und Lieferkette auf Wachstum ausrichten.",
+    "frage": "Vertrieb neu aufstellen",
+    "leistungen": [
+      {
+        "titel": "Vertrieb",
+        "text": "Berater und Interim Manager Vertrieb durch F&P mit Fachwissen & einer intelligenten Strategie für erfolgreiche Produkte.",
+        "id": "vertrieb"
+      },
+      {
+        "titel": "Marketing",
+        "text": "Erfahren Sie, wie F&P Ihnen dabei hilft, Ihre Marketingziele zu erreichen.",
+        "id": "marketing"
+      },
+      {
+        "titel": "Produkt & Innovation",
+        "text": "F&P führt Ihr Unternehmen zum Erfolg mit Beratung und Interim Manager für die Produktion und im Produktmanagement.",
+        "id": "produkt-und-innovation"
+      },
+      {
+        "titel": "Supply Chain",
+        "text": "Erfahren Sie hier mehr über die Optimierung Ihrer Wertschöpfungskette mit der Supply Chain Beratung und Interim Manager mit F&P.",
+        "id": "supply-chain"
+      }
+    ]
+  }
+]

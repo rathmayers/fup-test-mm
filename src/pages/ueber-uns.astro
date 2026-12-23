@@ -1,0 +1,36 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+const gremien = [
+  { titel: 'Vorstand', personen: [
+    ['Dipl.-Kfm. Bernd Fischer', 'Vorsitzender des Vorstands (CEO und Managing Partner)', 'Hamburg'],
+    ['Dipl.-Inform. Wolfgang Schenk', 'Vorstand', 'Düsseldorf'],
+  ] },
+  { titel: 'Aufsichtsrat', personen: [
+    ['Ulrike Tegtmeier', 'Vorsitzende des Aufsichtsrats', 'München'],
+    ['Prof. Dr. Sabine Rathmayer', 'Aufsichtsrat', 'München'],
+    ['Dr. Marek Jenöffy-Lochau', 'Aufsichtsrat', 'Düsseldorf'],
+  ] },
+];
+---
+<Seite titel="Über F&P" beschreibung="F&P Executive Solutions AG: Zusammenschluss freiberuflicher Manager zu einer Beratungs- und Interim-Management-Sozietät, seit 2009.">
+  <Seitenkopf titel="Eine Sozietät von Unternehmern auf Zeit" text="F&P ist ein Zusammenschluss freiberuflicher Manager zu einer Sozietät für Beratung und Interim Management. Wir stellen eingespielte Expertenteams für Kundenprojekte." />
+  <div class="wrap abschnitt space-y-16">
+    {gremien.map((g) => (
+      <section aria-label={g.titel}>
+        <h2 class="mb-7">{g.titel}</h2>
+        <ul class="grid gap-6 md:grid-cols-2 nav:grid-cols-3">
+          {g.personen.map(([name, rolle, ort]) => (
+            <li class="border-t-2 border-accent bg-white p-7"><h3>{name}</h3><p class="mt-2 text-muted">{rolle}<br />{ort}</p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <section class="abschnitt bg-tint" aria-labelledby="aimp">
+    <div class="wrap grid gap-6 nav:grid-cols-2 nav:gap-20">
+      <h2 id="aimp">Mitglied im AIMP</h2>
+      <p class="text-lead">F&P ist Mitglied der Association of Interim Management Providers und Mitherausgeber der AIMP Marktstudie DACH 2026.</p>
+    </div>
+  </section>
+</Seite>

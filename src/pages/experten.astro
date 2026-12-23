@@ -1,0 +1,15 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+import Expertensuche from '../components/Expertensuche.tsx';
+import partner from '../data/partner.json';
+---
+<Seite titel="Experten" beschreibung={`${partner.length} Expertinnen und Experten für Interim Management und Beratung, durchsuchbar nach Thema, Branche und Kompetenz.`}>
+  <Seitenkopf titel="Unsere Expertinnen und Experten" text="Suchen Sie nach Thema, Branche oder Name, oder filtern Sie nach Kompetenz." />
+  <section class="abschnitt" aria-labelledby="profile">
+    <div class="wrap">
+      <h2 id="profile" class="mb-8">Profile durchsuchen</h2>
+      <Expertensuche client:load partner={partner} />
+    </div>
+  </section>
+</Seite>

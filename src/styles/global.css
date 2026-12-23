@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+/* Gestaltungsvariante: Attribut data-ci am <html>. In Klassen als klassisch:… und kupfer:… nutzbar. */
+@custom-variant klassisch (&:where([data-ci='klassisch'] *));
+@custom-variant kupfer (&:where([data-ci='kupfer'] *));
+
+@font-face { font-family: 'FP Serif'; src: url('/fonts/noto-serif-display-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'FP Serif'; src: url('/fonts/noto-serif-display-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'FP Sans'; src: url('/fonts/roboto-latin-300-normal.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'FP Sans'; src: url('/fonts/roboto-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'FP Sans'; src: url('/fonts/roboto-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+@font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-300-normal.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'FP Kanit'; src: url('/fonts/kanit-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+/* Design-Tokens nach Rolle. Hier stehen die Werte der Variante „kupfer“,
+   die Variante „klassisch“ überschreibt sie weiter unten. Kontrastwerte: siehe README, Abschnitt „Farben“. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f6f5f1;
+  --color-tint: #eceae4;
+  --color-line: #dde1e6;
+  --color-ink: #1b2330;
+  --color-muted: #535c69;          /* Fließtext grau auf hellem Grund */
+  --color-control: #757e8a;        /* Rahmen von Eingabefeldern, >= 3:1 */
+  --color-dark: #0b1626;
+  --color-dark-2: #13243b;
+  --color-dark-3: #1d3352;
+  --color-dark-deep: #070f1b;
+  --color-soft: #b4c1d0;           /* Fließtext auf dunklem Grund */
+  --color-accent: #96592a;         /* Buttons, Akzente auf hellem Grund */
+  --color-accent-dark: #7c4820;
+  --color-accent-light: #d4a26c;   /* Akzente NUR auf dunklem Grund */
+  --color-error: #a3261d;
+
+  --font-display: 'FP Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'FP Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-h1: clamp(2.375rem, 1.6rem + 3.2vw, 4.5rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.875rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.4375rem;
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.6;
+
+  /* Ab hier passt das volle Menü ohne Umbruch in eine Zeile. */
+  --breakpoint-nav: 77.5rem;
+}
+
+/* Variante „klassisch“: Erscheinungsbild von fup-ag.com
+   (Schwarz, Weiß, Blau #004F9F, Kanit und Roboto, Großbuchstaben nur für Menü und Knöpfe). */
+[data-ci='klassisch'] {
+  --color-paper: #ffffff;
+  --color-tint: #f2f2f2;
+  --color-line: #cfcfcf;
+  --color-ink: #111111;
+  --color-muted: #555555;
+  --color-control: #767676;
+  --color-dark: #000000;
+  --color-dark-2: #141414;
+  --color-dark-3: #242424;
+  --color-dark-deep: #141414;
+  --color-soft: #cccccc;
+  --color-accent: #004f9f;
+  --color-accent-dark: #00376f;
+  --color-accent-light: #ffffff;
+  --font-display: 'FP Kanit', 'Arial Narrow', Arial, sans-serif;
+  --text-h1: clamp(2rem, 1.25rem + 3.3vw, 4.125rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem);
+  --text-h3: 1.375rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+  body { @apply bg-paper font-sans text-[1.0625rem] leading-[1.65] font-light text-ink antialiased; overflow-wrap: break-word; }
+  h1, h2, h3 { @apply font-display font-normal tracking-[-0.01em]; hyphens: auto; hyphenate-limit-chars: 12 5 4; }
+  h1 { @apply text-h1; hyphens: manual; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  button { cursor: pointer; }
+
+  [data-ci='klassisch'] body { font-weight: 400; }
+  [data-ci='klassisch'] :is(h1, h2, h3) { letter-spacing: 0; }
+  /* Dünn und kräftig in einer Überschrift, wie bisher auf fup-ag.com. */
+  [data-ci='klassisch'] h1 { font-weight: 300; }
+  [data-ci='klassisch'] h1 em { font-style: normal; font-weight: 500; }
+
+  /* Ein Fokus-Stil für alles. Auf dunklen Flächen wechselt nur die Farbe. */
+  :root { --fokus: var(--color-dark-3); }
+  .auf-dunkel { --fokus: var(--color-accent-light); }
+  .auf-hell { --fokus: var(--color-dark-3); }
+  [data-ci='klassisch'], [data-ci='klassisch'] .auf-hell { --fokus: var(--color-accent); }
+  [data-ci='klassisch'] .auf-dunkel { --fokus: #e59700; }
+  :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[75rem] px-5 sm:px-8; }
+@utility abschnitt { @apply py-20 nav:py-28; }
+@utility knopf {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 border border-accent bg-accent px-6 py-3 text-[0.9375rem] leading-tight font-medium text-white no-underline transition-colors;
+  &:hover { @apply border-accent-dark bg-accent-dark; }
+  [data-ci='klassisch'] & { @apply border-dark bg-dark tracking-wide uppercase; }
+  [data-ci='klassisch'] &:hover { @apply border-accent bg-accent; }
+  [data-ci='klassisch'] .auf-dunkel &:not(.auf-hell *) { @apply border-white bg-white text-dark; }
+  [data-ci='klassisch'] .auf-dunkel &:not(.auf-hell *):hover { @apply bg-dark text-white; }
+}
+@utility knopf-linie {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 border border-current px-6 py-3 text-[0.9375rem] leading-tight font-medium no-underline transition-colors;
+  &:hover { @apply text-accent; }
+  [data-ci='klassisch'] & { @apply tracking-wide uppercase; }
+}
+@utility feld { @apply min-h-12 w-full border border-control bg-white px-4 py-3 text-base text-ink; }
+@utility menuepunkt {
+  [data-ci='klassisch'] & { @apply text-[0.9375rem] font-medium tracking-wide uppercase; }
+  [data-ci='klassisch'] &::before { content: '›' / ''; @apply mr-2; }
+}

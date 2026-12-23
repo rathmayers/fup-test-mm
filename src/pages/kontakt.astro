@@ -1,0 +1,102 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+import { site } from '../data/site';
+const ziel = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const felder: { id: string; label: string; type: 'text' | 'email' | 'tel'; auto: 'name' | 'organization' | 'email' | 'tel'; fehler: string }[] = [
+  { id: 'name', label: 'Name', type: 'text', auto: 'name', fehler: 'Bitte geben Sie Ihren Namen ein.' },
+  { id: 'firma', label: 'Unternehmen', type: 'text', auto: 'organization', fehler: 'Bitte geben Sie Ihr Unternehmen ein.' },
+  { id: 'email', label: 'E-Mail', type: 'email', auto: 'email', fehler: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@firma.de.' },
+  { id: 'telefon', label: 'Telefon (freiwillig)', type: 'tel', auto: 'tel', fehler: '' },
+];
+---
+<Seite titel="Kontakt" beschreibung="Experten anfragen bei F&P Executive Solutions AG: per Formular, Telefon oder E-Mail. Profile in 48 Stunden.">
+  <Seitenkopf titel="Experten anfragen" text="Schildern Sie uns kurz Ihr Anliegen. Vorselektierte Profile erhalten Sie innerhalb von 48 Stunden." />
+  <div class="wrap abschnitt grid items-start gap-14 nav:grid-cols-[1.4fr_1fr] nav:gap-20">
+    <section aria-labelledby="formular">
+      <h2 id="formular" class="mb-3">Ihre Anfrage</h2>
+      <p class="mb-7 text-muted">Alle Felder ohne den Zusatz „freiwillig“ sind Pflichtfelder.</p>
+      <form id="anfrage" action={ziel || undefined} method="post" data-ziel={ziel} class="space-y-6">
+        <div>
+          <label for="anliegen-text" class="mb-1.5 block font-medium">Ihr Anliegen</label>
+          <textarea id="anliegen-text" name="anliegen" rows="5" required class="feld" data-fehler="Bitte beschreiben Sie Ihr Anliegen."></textarea>
+        </div>
+        {felder.map((f) => (
+          <div>
+            <label for={f.id} class="mb-1.5 block font-medium">{f.label}</label>
+            <input id={f.id} name={f.id} type={f.type} autocomplete={f.auto} required={!!f.fehler} data-fehler={f.fehler} class="feld" />
+          </div>
+        ))}
+        <div hidden><label>Bitte leer lassen <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div>
+          <div class="flex items-start gap-3">
+            <input id="einwilligung" name="datenschutz" type="checkbox" required data-fehler="Bitte bestätigen Sie die Datenschutzhinweise." class="mt-0.5 size-6 flex-none accent-dark" />
+            <label for="einwilligung">Ich habe die <a href="/datenschutz/" class="underline underline-offset-4">Datenschutzhinweise</a> gelesen.</label>
+          </div>
+        </div>
+        <button class="knopf">Anfrage senden</button>
+        <p id="meldung" role="status" class="font-medium"></p>
+        <noscript>{!ziel && <p>Das Formular ist noch nicht angeschlossen. Bitte rufen Sie an oder schreiben Sie eine E-Mail.</p>}</noscript>
+      </form>
+    </section>
+    <section aria-labelledby="direkt" class="border-t-2 border-accent bg-white p-8">
+      <h2 id="direkt" class="text-h3">Direkt erreichen</h2>
+      <dl class="mt-5 space-y-4">
+        <div><dt class="font-medium">Telefon</dt><dd><a class="inline-block py-1.5 text-accent underline underline-offset-4" href={site.telefonLink}>{site.telefon}</a></dd></div>
+        <div><dt class="font-medium">E-Mail</dt><dd><a class="inline-block py-1.5 text-accent underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt class="font-medium">Adresse</dt><dd>{site.strasse}<br />{site.plz} {site.ort}</dd></div>
+      </dl>
+    </section>
+  </div>
+</Seite>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#anfrage')!;
+  const meldung = document.querySelector<HTMLElement>('#meldung')!;
+  type Feld = HTMLInputElement | HTMLTextAreaElement;
+  const pflicht = [...form.querySelectorAll<Feld>('[required]')];
+  form.noValidate = true;
+
+  try {
+    const anliegen = sessionStorage.getItem('anliegen');
+    const feld = form.elements.namedItem('anliegen') as HTMLTextAreaElement;
+    if (anliegen && !feld.value) feld.value = anliegen;
+  } catch { /* Übernahme ist nur eine Hilfe */ }
+
+  const pruefen = (f: Feld) => {
+    const id = `${f.id}-fehler`;
+    document.getElementById(id)?.remove();
+    const ok = f.checkValidity() && (f.type === 'checkbox' || f.value.trim() !== '');
+    f.toggleAttribute('aria-invalid', false);
+    f.removeAttribute('aria-describedby');
+    if (!ok) {
+      const p = document.createElement('p');
+      p.id = id;
+      p.className = 'mt-1.5 font-medium text-error';
+      p.textContent = `Fehler: ${f.dataset.fehler}`;
+      f.setAttribute('aria-invalid', 'true');
+      f.setAttribute('aria-describedby', id);
+      (f.type === 'checkbox' ? f.parentElement! : f).after(p);
+    }
+    return ok;
+  };
+  pflicht.forEach((f) => f.addEventListener('change', () => { if (f.hasAttribute('aria-invalid')) pruefen(f); }));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    meldung.textContent = '';
+    const falsch = pflicht.filter((f) => !pruefen(f));
+    if (falsch.length) { falsch[0].focus(); return; }
+    const kontakt = 'Bitte rufen Sie uns an oder schreiben Sie eine E-Mail.';
+    if (!form.dataset.ziel) { meldung.textContent = `Entwurf: Das Formular ist noch nicht angeschlossen, es wurde nichts gesendet. ${kontakt}`; return; }
+    try {
+      const r = await fetch(form.dataset.ziel, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset();
+      try { sessionStorage.removeItem('anliegen'); } catch { /* egal */ }
+      meldung.textContent = 'Vielen Dank, Ihre Anfrage ist angekommen. Wir melden uns bei Ihnen.';
+    } catch {
+      meldung.textContent = `Ihre Anfrage konnte nicht gesendet werden. ${kontakt}`;
+    }
+  });
+</script>

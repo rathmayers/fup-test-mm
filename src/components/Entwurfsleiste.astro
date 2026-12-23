@@ -1,0 +1,25 @@
+---
+/** Nur solange site.entwurf = true: Hinweis und Umschalter zwischen den beiden Gestaltungen. */
+const varianten = [['kupfer', 'Entwurf Kupfer'], ['klassisch', 'Klassisch']];
+---
+<aside aria-label="Entwurf" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-b border-line bg-tint px-5 py-1.5 text-sm text-ink">
+  <p>Entwurf, nicht zur Veröffentlichung</p>
+  <div role="group" aria-label="Gestaltung" class="flex items-center gap-1">
+    {varianten.map(([wert, name]) => (
+      <button type="button" data-ci-wahl={wert} class="min-h-9 border border-transparent px-3 underline underline-offset-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white aria-pressed:no-underline">{name}</button>
+    ))}
+  </div>
+</aside>
+
+<script>
+  const knoepfe = document.querySelectorAll<HTMLButtonElement>('[data-ci-wahl]');
+  const zeigen = () => knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.ciWahl === document.documentElement.dataset.ci)));
+  knoepfe.forEach((k) => k.addEventListener('click', () => {
+    document.documentElement.dataset.ci = k.dataset.ciWahl;
+    try { localStorage.setItem('ci', k.dataset.ciWahl!); } catch { /* ohne Merken weiter */ }
+    const url = new URL(location.href);
+    if (url.searchParams.has('ci')) { url.searchParams.delete('ci'); history.replaceState(null, '', url); }
+    zeigen();
+  }));
+  zeigen();
+</script>

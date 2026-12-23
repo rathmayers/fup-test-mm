@@ -1,0 +1,27 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+import situationen from '../data/situationen.json';
+---
+<Seite titel="Leistungen" beschreibung="Interim Management, Beratung und Expertenteams von F&P: für Vakanz, Restrukturierung, Transformation, Private Equity, Regulierung und Wachstum.">
+  <Seitenkopf titel="Sechs Situationen, eine Sozietät" text="Interim Management, Beratung und Expertenteams, geordnet nach dem, was bei Ihnen gerade ansteht." />
+  {situationen.map((s, i) => (
+    <section id={s.slug} aria-labelledby={`${s.slug}-titel`} class:list={['abschnitt', i % 2 && 'bg-tint']}>
+      <div class="wrap grid items-start gap-10 nav:grid-cols-[1fr_1.25fr] nav:gap-20">
+        <div>
+          <h2 id={`${s.slug}-titel`}>{s.titel}</h2>
+          <p class="mt-5 mb-7 text-lead text-muted">{s.text}</p>
+          <a href={`/experten/?suche=${encodeURIComponent(s.frage)}`} data-reinhold={s.frage} class="knopf-linie">Passende Experten<span class="sr-only"> zu {s.titel}</span></a>
+        </div>
+        <ul class="border-t border-control/40">
+          {s.leistungen.map((l) => (
+            <li id={l.id ?? undefined} class="border-b border-control/40 py-5">
+              <h3 class="text-xl">{l.titel}</h3>
+              <p class="mt-1.5 text-base text-muted">{l.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Seite>

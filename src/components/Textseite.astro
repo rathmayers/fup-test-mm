@@ -1,0 +1,22 @@
+---
+/** Seite mit Kopf, nummerierter Liste und Abschluss-Aufruf. */
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from './Seitenkopf.astro';
+interface Props { titel: string; seitentitel: string; beschreibung: string; text: string; listentitel: string; punkte: string[]; schluss: string; schlusstext: string; knopf: string }
+const p = Astro.props;
+---
+<Seite titel={p.seitentitel} beschreibung={p.beschreibung}>
+  <Seitenkopf titel={p.titel} text={p.text} />
+  <section class="abschnitt" aria-labelledby="vorteile">
+    <div class="wrap grid gap-8 nav:grid-cols-[1fr_1.25fr] nav:gap-20">
+      <h2 id="vorteile">{p.listentitel}</h2>
+      <ul class="border-t border-line">{p.punkte.map((x) => <li class="border-b border-line py-5">{x}</li>)}</ul>
+    </div>
+  </section>
+  <section class="auf-dunkel abschnitt bg-dark text-white" aria-labelledby="schritt">
+    <div class="wrap grid gap-8 nav:grid-cols-2 nav:gap-20">
+      <h2 id="schritt">{p.schluss}</h2>
+      <div><p class="mb-7 text-lead text-soft">{p.schlusstext}</p><a href="/kontakt/" class="knopf">{p.knopf}</a></div>
+    </div>
+  </section>
+</Seite>

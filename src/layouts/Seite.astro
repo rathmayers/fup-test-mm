@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Kopf from '../components/Kopf.astro';
+import Entwurfsleiste from '../components/Entwurfsleiste.astro';
+import Fuss from '../components/Fuss.astro';
+import Reinhold from '../components/Reinhold.tsx';
+import { site } from '../data/site';
+interface Props { titel: string; beschreibung: string }
+const { titel, beschreibung } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const firma = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: site.name, url: Astro.site?.href,
+  address: { '@type': 'PostalAddress', streetAddress: site.strasse, postalCode: site.plz, addressLocality: site.ort, addressCountry: 'DE' },
+  telephone: site.telefon, email: site.email, foundingDate: site.gruendung,
+};
+---
+<!doctype html>
+<html lang="de" data-ci={site.ci}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel} | {site.name}</title>
+    <meta name="description" content={beschreibung} />
+    {site.entwurf && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon-32x32.png" />
+    {!site.entwurf && <link rel="preload" href={site.ci === 'klassisch' ? '/fonts/kanit-latin-300-normal.woff2' : '/fonts/noto-serif-display-Regular.woff2'} as="font" type="font/woff2" crossorigin />}
+    {site.entwurf && <script is:inline>
+      /* Vor dem ersten Zeichnen, damit die Seite nicht umspringt. ?ci= hat Vorrang vor der letzten Wahl. */
+      (() => {
+        let ci = new URLSearchParams(location.search).get('ci');
+        try { if (ci) localStorage.setItem('ci', ci); else ci = localStorage.getItem('ci'); } catch { /* ohne Merken weiter */ }
+        if (ci === 'kupfer' || ci === 'klassisch') document.documentElement.dataset.ci = ci;
+      })();
+    </script>}
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(firma)} />
+  </head>
+  <body>
+    <a href="#inhalt" class="sr-only z-50 bg-white px-5 py-3 font-medium text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4">Zum Inhalt springen</a>
+    {site.entwurf && <Entwurfsleiste />}
+    <Kopf />
+    <main id="inhalt" tabindex="-1" class="outline-none"><slot /></main>
+    <Fuss />
+    <Reinhold client:idle />
+  </body>
+</html>

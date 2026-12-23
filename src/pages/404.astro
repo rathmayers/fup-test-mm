@@ -1,0 +1,11 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+import { hauptmenue } from '../data/site';
+---
+<Seite titel="Seite nicht gefunden" beschreibung="Diese Seite gibt es nicht.">
+  <Seitenkopf titel="Seite nicht gefunden" text="Diese Adresse gibt es nicht oder nicht mehr. Vielleicht hilft Ihnen eine dieser Seiten:" />
+  <ul class="wrap abschnitt space-y-2 text-lead">
+    {[{ titel: 'Startseite', url: '/' }, ...hauptmenue, { titel: 'Kontakt', url: '/kontakt/' }].map((m) => <li><a class="inline-block py-1.5 text-accent underline underline-offset-4" href={m.url}>{m.titel}</a></li>)}
+  </ul>
+</Seite>

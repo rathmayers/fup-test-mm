@@ -1,0 +1,14 @@
+---
+import Seite from '../layouts/Seite.astro';
+import Seitenkopf from '../components/Seitenkopf.astro';
+import { site } from '../data/site';
+---
+<Seite titel="Impressum" beschreibung="Impressum der F&P Executive Solutions AG.">
+  <Seitenkopf titel="Impressum" />
+  <div class="wrap abschnitt max-w-3xl space-y-4">
+    <p>{site.name}<br />{site.strasse}<br />{site.plz} {site.ort}</p>
+    <p>Telefon {site.telefon}<br />E-Mail {site.email}</p>
+    <p>{site.register}</p>
+    <p class="border-l-4 border-accent bg-white p-5">Platzhalter: Der vollständige, rechtlich geprüfte Text ist vor der Veröffentlichung von F&P zu ergänzen.</p>
+  </div>
+</Seite>
